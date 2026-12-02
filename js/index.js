@@ -40,3 +40,29 @@ messageForm.addEventListener("submit", function (event) {
 
 });
 
+fetch("https://api.github.com/users/wkarentorres-beep/repos")
+  .then(response => response.json())
+  .then((data) => {
+  const repositories = data;
+  console.log(repositories);
+  }); 
+fetch("https://api.github.com/users/wkarentorres-beep/repos")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Request failed:" + response.status);
+    }
+    return response.json();
+  })
+  .then(data => {
+    const repositories = data;
+    console.log(repositories);
+    const projectList =document.querySelector("#Projects ul");
+    for (let i = 0; i < repositories.length; i++) {
+      const project = document.createElement("li");
+      project.innerText = repositories[i].name;
+      projectList.appendChild(project);
+    }
+  })
+  .catch(error => {
+    console.error("Something went wrong:", error);
+  });
